@@ -1,0 +1,49 @@
+﻿V2G AI Video Studio 🟣🎬
+"Short-Form From the Purple Side of Space"
+A high-performance, cinematic landing page for V2G AI Visuals, an animation studio specializing in AI-generated storytelling, music videos, and visual concepts.
+This project is a single-page application (SPA) built with HTML5, CSS3, and Vanilla JavaScript, featuring a futuristic aesthetic, interactive animations, and a custom booking system with barter logic.
+🚀 Features
+* Cyber-Cinematic Design: Custom animations including a breathing background, rotating core, floating elements, and neon glow effects.
+* Dynamic Pricing Engine: Interactive pricing cards ($350 / $500 / $800) that auto-update the booking form.
+* ROI Calculator: Real-time calculator estimating potential views and leads based on video quantity.
+* Bartering Logic: Unique "Trade Proposal" toggle that reveals an "African Market Concept" input field for non-monetary exchanges.
+* AJAX Booking Form: Integrated with Formspree for seamless email submissions without page redirects.
+* Mobile Responsive: Fully adaptive layout for mobile, tablet, and desktop.
+🛠️ Tech Stack
+* HTML5: Semantic structure.
+* CSS3: Custom properties (variables), keyframe animations, Flexbox, and Grid. No external frameworks (Tailwind/Bootstrap) used—pure custom styling.
+* JavaScript: DOM manipulation for smooth scrolling, form handling, and calculator logic.
+📦 Quick Start
+Clone the repository:
+git clone [https://github.com/your-username/v2g-ai-studio.git](https://github.com/your-username/v2g-ai-studio.git)
+1. 2. Open the project: Simply open index.html in any modern web browser. No build step or server is required for the UI to work.
+⚙️ Configuration
+1. Connecting the Contact Form
+This project uses Formspree to handle emails. To receive submissions:
+1. Create a free account at Formspree.
+2. Create a new form and copy your Form ID (e.g., mqarlzgo).
+In index.html, locate the <form> tag (around line 1050) and update the action URL:
+<form class="booking-form" id="bookingForm" action="[https://formspree.io/f/YOUR_NEW_ID](https://formspree.io/f/YOUR_NEW_ID)" method="POST">
+3. 2. Updating Social Links
+Scroll to the bottom of index.html to the "Connect with the Studio" section. Replace the href attributes with your specific URLs:
+<a href="[https://www.youtube.com/@V2Gmultimedia](https://www.youtube.com/@V2Gmultimedia)" ... >
+<a href="[https://www.instagram.com/venomous2000/](https://www.instagram.com/venomous2000/)" ... >
+<a href="[https://www.facebook.com/Venomous2000/](https://www.facebook.com/Venomous2000/)" ... >
+
+
+3. Changing Prices
+If you need to update pricing in the future, you must update it in two places:
+1. Visual Cards: In the HTML text (e.g., <div class="price-amount">$350</div>).
+JavaScript Logic: Inside the <script> tag where the dropdown logic lives:
+if (plan === "60s") {
+  packageSelect.value = "60-Sec Animation – $350"; // Update here
+}
+2. 🤝 Barter System Logic
+The form includes a checkbox logic for "Propose a Trade".
+* Logic: When checked (or selected via dropdown), a hidden text area (#barterRow) fades in.
+* Education: Includes a hidden <details> block explaining the African Market Principle and symbols (Ankh / Adinkra) to educate clients on the philosophy of trade.
+🌍 Ecosystem Links
+* Philanthropy: NAHUCEGVI.org
+* Cosmic Portal: The Invenity Cosmic
+📄 License
+© 2025-2026 V2G AI Visuals. All Rights Reserved.

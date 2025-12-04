@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V2G AI Visuals • Animation & Concept Studio</title>
+
+  <!-- Optional: Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #040310;
+      --bg-panel: #07051c;
+      --bg-panel-soft: rgba(12, 10, 40, 0.96);
+      --accent: #e5c100;
+      --accent-soft: rgba(229, 193, 0, 0.2);
+      --purple: #a855ff;
+      --purple-soft: rgba(168, 85, 255, 0.28);
+      --text-main: #f9f7ff;
+      --text-soft: #b3b1d9;
+      --danger: #ff4f6a;
+      --border-soft: rgba(148, 163, 255, 0.35);
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.65);
+      --radius-xl: 1.75rem;
+      --radius-lg: 1.25rem;
+      --radius-pill: 999px;
+      --max-width: 1120px;
+      --transition-fast: 180ms ease-out;
+      --transition-med: 260ms ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* --- ANIMATIONS START --- */
+    @keyframes bg-breathe {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes orb-spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes float-delayed {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes button-shine {
+      0% { left: -100%; opacity: 0; }
+      50% { opacity: 0.5; }
+      100% { left: 100%; opacity: 0; }
+    }
+
+    @keyframes subtle-pulse {
+      0% { box-shadow: 0 0 0 rgba(168, 85, 255, 0); }
+      50% { box-shadow: 0 0 15px rgba(168, 85, 255, 0.15); }
+      100% { box-shadow: 0 0 0 rgba(168, 85, 255, 0); }
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-5px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    /* --- ANIMATIONS END --- */
+
+    body {
+      min-height: 100vh;
+      font-family: "Lexend", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 20% -10%, rgba(88, 28, 135, 0.7), transparent 55%),
+        radial-gradient(circle at 80% 110%, rgba(234, 179, 8, 0.5), transparent 55%),
+        radial-gradient(circle at -10% 90%, rgba(59, 130, 246, 0.35), transparent 55%),
+        var(--bg-deep);
+      background-attachment: fixed;
+      background-size: 150% 150%; /* Creates room for movement */
+      animation: bg-breathe 25s ease-in-out infinite; /* Slow, deep breathing effect */
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    .page-shell {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 4rem;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(120deg, rgba(10, 10, 40, 0.85), rgba(12, 10, 50, 0.8));
+      border: 1px solid rgba(148, 163, 255, 0.35);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      position: sticky;
+      top: 0.75rem;
+      z-index: 20;
+      backdrop-filter: blur(20px);
+      transition: border-color 0.3s ease;
+    }
+    
+    header:hover {
+        border-color: rgba(168, 85, 255, 0.6);
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-orb {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background:
+        conic-gradient(from 220deg, var(--accent), var(--purple), #38bdf8, var(--accent));
+      box-shadow:
+        0 0 25px rgba(168, 85, 255, 0.85),
+        0 0 55px rgba(229, 193, 0, 0.6);
+      position: relative;
+      overflow: hidden;
+      animation: orb-spin 12s linear infinite; /* Rotating Core */
+    }
+
+    .brand-orb::after {
+      content: "";
+      position: absolute;
+      inset: 16%;
+      border-radius: 50%;
+      border: 2px solid rgba(4, 3, 17, 0.85);
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.8);
+    }
+
+    .brand-text-main {
+      font-family: "Orbitron", system-ui;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+
+    .brand-text-sub {
+      font-size: 0.74rem;
+      color: var(--text-soft);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.82rem;
+    }
+
+    .nav-link {
+      padding: 0.4rem 0.95rem;
+      border-radius: var(--radius-pill);
+      color: var(--text-soft);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      background: transparent;
+    }
+
+    .nav-link:hover {
+      border-color: rgba(148, 163, 255, 0.7);
+      color: var(--text-main);
+      background: radial-gradient(circle at 0 0, rgba(148, 163, 255, 0.24), transparent 53%);
+      box-shadow: 0 0 15px rgba(148, 163, 255, 0.2);
+    }
+
+    .nav-cta {
+      border-radius: var(--radius-pill);
+      padding: 0.45rem 1.1rem;
+      border: 1px solid rgba(234, 179, 8, 0.85);
+      background: radial-gradient(circle at 10% 0, rgba(234, 179, 8, 0.45), transparent 55%);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: 0 0 18px rgba(234, 179, 8, 0.55);
+      transition: all 0.3s ease;
+    }
+
+    .nav-cta:hover {
+      background: radial-gradient(circle at 50% 0, rgba(234, 179, 8, 0.75), transparent 60%);
+      color: #040310;
+      box-shadow: 0 0 25px rgba(234, 179, 8, 0.8);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 2.25rem;
+      margin-top: 2.75rem;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.8rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 255, 0.45);
+      background: radial-gradient(circle at 0 0, rgba(96, 165, 250, 0.33), transparent 55%);
+      font-size: 0.74rem;
+      color: var(--text-soft);
+      margin-bottom: 1.1rem;
+      animation: float-slow 5s ease-in-out infinite; /* Floating badge */
+    }
+
+    .hero-kicker span {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: radial-gradient(circle, var(--accent), var(--purple));
+      box-shadow: 0 0 15px rgba(234, 179, 8, 0.9);
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      line-height: 1.05;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, var(--accent), #f97316, var(--purple));
+      -webkit-background-clip: text;
+      color: transparent;
+      display: inline-block; /* allows transform */
+      transition: transform 0.3s;
+    }
+    
+    .hero-title:hover span {
+        transform: scale(1.02);
+    }
+
+    .hero-sub {
+      font-size: 0.98rem;
+      color: var(--text-soft);
+      max-width: 32rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.75rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .badge {
+      padding: 0.26rem 0.7rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(55, 65, 194, 0.65);
+      background: radial-gradient(circle at 0 0, rgba(55, 65, 194, 0.55), transparent 55%);
+      color: var(--text-soft);
+      transition: all 0.3s ease;
+    }
+    
+    .badge:hover {
+        background: rgba(55, 65, 194, 0.8);
+        border-color: rgba(148, 163, 255, 0.8);
+        transform: translateY(-2px);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .btn {
+      border-radius: var(--radius-pill);
+      padding: 0.75rem 1.25rem;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: var(--transition-med);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at 15% 0, rgba(249, 115, 22, 0.9), transparent 70%), linear-gradient(120deg, var(--accent), #f97316);
+      color: #040310;
+      border-color: rgba(251, 191, 36, 0.95);
+    }
+    
+    /* Button Shine Effect */
+    .btn-primary::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent);
+        transform: skewX(-25deg);
+        animation: button-shine 4s infinite;
+        pointer-events: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 18px 45px rgba(234, 179, 8, 0.75);
+    }
+
+    .btn-ghost {
+      background: radial-gradient(circle at 0 0, rgba(168, 85, 255, 0.25), transparent 60%);
+      border-color: rgba(148, 163, 255, 0.7);
+      color: var(--text-soft);
+    }
+
+    .btn-ghost:hover {
+      background: radial-gradient(circle at 50% 0, rgba(30, 64, 175, 0.7), transparent 60%);
+      color: var(--text-main);
+      border-color: var(--text-main);
+      box-shadow: 0 0 20px rgba(168, 85, 255, 0.4);
+    }
+
+    .hero-meta {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-top: 1.5rem;
+    }
+
+    .hero-orbit {
+      position: relative;
+      border-radius: var(--radius-xl);
+      padding: 1.3rem 1.3rem 1.6rem;
+      background: radial-gradient(circle at 20% 0, rgba(168, 85, 255, 0.4), transparent 55%), radial-gradient(circle at 90% 100%, rgba(234, 179, 8, 0.45), transparent 55%), var(--bg-panel-soft);
+      border: 1px solid rgba(148, 163, 255, 0.5);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      animation: float-delayed 6s ease-in-out infinite; /* Orbit floats slightly */
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .hero-orbit:hover {
+        box-shadow: 0 20px 60px rgba(168, 85, 255, 0.3);
+        border-color: rgba(168, 85, 255, 0.8);
+    }
+
+    .hero-orbit::before {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      border: 1px dashed rgba(148, 163, 255, 0.5);
+      top: -30%;
+      right: -30%;
+      opacity: 0.85;
+      animation: orb-spin 60s linear infinite; /* Slower background spin */
+    }
+
+    .hero-orbit::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 1px solid rgba(234, 179, 8, 0.6);
+      top: 18%;
+      right: -15%;
+      filter: blur(0.2px);
+    }
+
+    .hero-orbit-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-orbit-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .hero-orbit-chip {
+      font-size: 0.7rem;
+      padding: 0.22rem 0.7rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(34, 197, 94, 0.7);
+      color: #bbf7d0;
+      background: radial-gradient(circle at 0 0, rgba(34, 197, 94, 0.6), transparent 60%);
+    }
+
+    .hero-orbit-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .metric-card {
+      padding: 0.7rem 0.75rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(148, 163, 255, 0.45);
+      background: radial-gradient(circle at 50% 0, rgba(15, 23, 42, 0.95), transparent 65%);
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    
+    .metric-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--accent);
+        background: radial-gradient(circle at 50% 0, rgba(234, 179, 8, 0.1), transparent 65%);
+    }
+
+    .metric-label {
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: rgba(148, 163, 255, 0.9);
+      margin-bottom: 0.15rem;
+    }
+
+    .metric-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .hero-orbit-footer {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: 0.35rem;
+    }
+
+    .pill {
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 255, 0.5);
+      font-size: 0.67rem;
+      color: var(--text-soft);
+    }
+
+    section {
+      margin-top: 3.25rem;
+    }
+
+    .section-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: rgba(148, 163, 255, 0.9);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      max-width: 32rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.6rem;
+      margin-top: 1.5rem;
+    }
+
+    .panel {
+      border-radius: var(--radius-xl);
+      padding: 1.2rem 1.35rem;
+      background: radial-gradient(circle at 10% 0, rgba(15, 23, 42, 0.95), transparent 60%), var(--bg-panel-soft);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      transition: all 0.3s ease;
+    }
+    
+    .panel:hover {
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 20px rgba(168, 85, 255, 0.1);
+        border-color: rgba(168, 85, 255, 0.6);
+    }
+
+    .panel h3 {
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+      color: var(--text-main);
+    }
+
+    .list {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      margin-top: 0.4rem;
+    }
+
+    .list li::before {
+      content: "✶";
+      margin-right: 0.5rem;
+      color: var(--accent);
+    }
+
+    /* UPDATED FOR 3 COLUMNS */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.7rem;
+    }
+
+    .price-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      padding: 1.3rem 1.35rem 1.4rem;
+      background: radial-gradient(circle at 0 0, rgba(168, 85, 255, 0.35), transparent 55%), var(--bg-panel-soft);
+      border: 1px solid rgba(148, 163, 255, 0.45);
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      transition: all 0.3s ease-out;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 25px 60px rgba(234, 179, 8, 0.25);
+        border-color: var(--accent);
+        z-index: 10;
+    }
+
+    .price-card.selected {
+      border-color: rgba(234, 179, 8, 0.9);
+      box-shadow: 0 20px 55px rgba(234, 179, 8, 0.5);
+      transform: translateY(-3px);
+    }
+
+    .price-chip {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background: rgba(24, 24, 27, 0.9);
+      border: 1px solid rgba(148, 163, 255, 0.6);
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .price-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .price-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .price-amount {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .price-meta {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      margin-bottom: 0.65rem;
+      flex-grow: 1; /* Pushes content down if needed */
+    }
+
+    .price-list {
+      list-style: none;
+      display: grid;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .price-list li::before {
+      content: "▹";
+      margin-right: 0.45rem;
+      color: var(--accent);
+    }
+
+    .tagline {
+      font-size: 0.72rem;
+      color: rgba(148, 163, 255, 0.9);
+      margin-top: 0.5rem;
+      text-align: center;
+    }
+
+    .roi-panel {
+      margin-top: 1.7rem;
+      border-radius: var(--radius-xl);
+      padding: 1.1rem 1.25rem 1.3rem;
+      background: radial-gradient(circle at 100% 0, rgba(56, 189, 248, 0.55), transparent 60%), var(--bg-panel-soft);
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      box-shadow: var(--shadow-soft);
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      transition: transform 0.3s;
+    }
+    
+    .roi-panel:hover {
+        transform: translateY(-2px);
+    }
+
+    .roi-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      align-items: baseline;
+      margin-bottom: 0.6rem;
+    }
+
+    .roi-header h3 {
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0.5rem 0 0.8rem;
+    }
+
+    .range-row label {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--accent), var(--purple));
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(234, 179, 8, 0.8);
+      transition: transform 0.1s;
+    }
+    
+    input[type="range"]::-webkit-slider-thumb:hover {
+        transform: scale(1.2);
+    }
+
+    .roi-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      margin-top: 0.2rem;
+    }
+
+    .roi-metric-label {
+      font-size: 0.68rem;
+      color: rgba(148, 163, 255, 0.9);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 0.15rem;
+    }
+
+    .roi-metric-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.4rem;
+    }
+
+    .social-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 0.7rem 0.7rem 0.8rem;
+      background: radial-gradient(circle at 0 0, rgba(51, 65, 85, 0.85), transparent 55%), var(--bg-panel-soft);
+      border: 1px solid rgba(148, 163, 255, 0.5);
+      overflow: hidden;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .social-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+      border-color: var(--accent);
+    }
+    
+    .social-card:hover .social-title {
+        color: var(--accent);
+    }
+
+    .social-tag {
+      font-size: 0.65rem;
+      padding: 0.16rem 0.5rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 255, 0.7);
+      margin-bottom: 0.45rem;
+      display: inline-block;
+    }
+
+    .social-title {
+      font-size: 0.86rem;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+      transition: color 0.2s;
+    }
+
+    .social-stat {
+      font-size: 0.74rem;
+      color: rgba(187, 247, 208, 0.95);
+    }
+
+    .booking-section {
+      margin-top: 3.1rem;
+      border-radius: var(--radius-xl);
+      padding: 1.4rem 1.35rem 1.6rem;
+      background: radial-gradient(circle at 50% 0, rgba(79, 70, 229, 0.55), transparent 60%), radial-gradient(circle at 0 100%, rgba(234, 179, 8, 0.4), transparent 65%), #020617;
+      border: 1px solid rgba(129, 140, 248, 0.8);
+      box-shadow: 0 22px 60px rgba(15, 23, 42, 0.95);
+      transition: box-shadow 0.3s;
+    }
+    
+    .booking-section:hover {
+        box-shadow: 0 30px 80px rgba(20, 30, 60, 1), 0 0 30px rgba(79, 70, 229, 0.3);
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+      margin-top: 1.1rem;
+      font-size: 0.88rem;
+    }
+
+    .booking-grid h3 {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .booking-steps {
+      list-style: none;
+      display: grid;
+      gap: 0.4rem;
+      margin-top: 0.3rem;
+    }
+
+    .booking-steps li::before {
+      content: "➊";
+      margin-right: 0.4rem;
+      color: var(--accent);
+    }
+
+    .booking-steps li:nth-child(2)::before { content: "➋"; }
+    .booking-steps li:nth-child(3)::before { content: "➌"; }
+
+    .booking-form {
+      border-radius: 1.25rem;
+      padding: 1rem 1rem 1.1rem;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(148, 163, 255, 0.7);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8);
+    }
+
+    .booking-form-row {
+      display: grid;
+      gap: 0.65rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .booking-label {
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      margin-bottom: 0.15rem;
+    }
+
+    .booking-input,
+    .booking-select,
+    .booking-textarea {
+      width: 100%;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(51, 65, 85, 0.9);
+      background: rgba(15, 23, 42, 0.95);
+      padding: 0.55rem 0.7rem;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      outline: none;
+      transition: all 0.2s ease-out;
+    }
+
+    .booking-input:focus,
+    .booking-select:focus,
+    .booking-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 15px rgba(229, 193, 0, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .booking-textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .note {
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      margin-top: 0.3rem;
+    }
+    
+    /* Barter Section Pulse */
+    .barter-box {
+        animation: subtle-pulse 6s infinite;
+    }
+
+    footer {
+      margin-top: 3rem;
+      font-size: 0.74rem;
+      color: var(--text-soft);
+      border-top: 1px solid rgba(30, 64, 175, 0.7);
+      padding-top: 1.4rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 1.7rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .ifa-block {
+      padding: 0.9rem 1rem;
+      border-radius: 1.25rem;
+      background: radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.32), transparent 55%), rgba(2, 6, 23, 0.96);
+      border: 1px solid rgba(148, 163, 255, 0.6);
+    }
+
+    .ifa-block h4 {
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .connection-block {
+      padding: 0.9rem 1rem;
+      border-radius: 1.25rem;
+      background: radial-gradient(circle at 100% 0, rgba(234, 179, 8, 0.36), transparent 55%), rgba(2, 6, 23, 0.96);
+      border: 1px solid rgba(234, 179, 8, 0.7);
+    }
+
+    @media (max-width: 900px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .hero,
+      .grid-2,
+      .booking-grid,
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      
+      .pricing-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        margin-top: 2rem;
+      }
+
+      .hero-orbit {
+        order: -1;
+      }
+
+      .social-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding-inline: 1rem;
+      }
+
+      header {
+        padding: 0.85rem 1rem;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+
+      .social-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-shell">
+    <header>
+      <div class="brand-mark">
+        <div class="brand-orb"></div>
+        <div>
+          <div class="brand-text-main">V2G AI VISUALS</div>
+          <div class="brand-text-sub">AI Animation from the Purple Side of Space</div>
+        </div>
+      </div>
+      <nav>
+        <button class="nav-link" data-scroll="#section-problem">Why AI?</button>
+        <button class="nav-link" data-scroll="#section-offer">Services</button>
+        <button class="nav-link" data-scroll="#section-proof">Results</button>
+        <button class="nav-link nav-cta" data-scroll="#section-booking">Book Concept</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <div>
+          <div class="hero-kicker">
+            <span></span>
+            <p>100% AI-Generated Animation • Concept Art • Visualizers</p>
+          </div>
+          <h1 class="hero-title">
+            Your music and story deserve a universe.
+            <span>We build it with AI.</span>
+          </h1>
+          <p class="hero-sub">
+            I craft stunning animated visuals that no camera can capture. From 60-second social loops
+            to full-length AI music videos, we turn your audio into a cinematic experience.
+          </p>
+          <div class="hero-badges">
+            <div class="badge">Concept Creation</div>
+            <div class="badge">Character Consistency</div>
+            <div class="badge">Style Transfer</div>
+            <div class="badge">Lyric Videos</div>
+          </div>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary" data-scroll="#section-booking">
+              Start a Project
+              <span>↗</span>
+            </button>
+            <button class="btn btn-ghost" data-scroll="#section-offer">
+              View Pricing (Starts at $350)
+            </button>
+          </div>
+          <p class="hero-meta">
+            <strong>Full AI Production:</strong> You provide the track/idea, I provide the world.
+          </p>
+        </div>
+
+        <aside class="hero-orbit" aria-label="Quick metrics">
+          <div class="hero-orbit-header">
+            <div>
+              <p class="hero-orbit-title">Visual Impact</p>
+              <p style="font-size:0.78rem;color:var(--text-soft);">Why artists are switching to AI visuals:</p>
+            </div>
+            <span class="hero-orbit-chip">Future of Video</span>
+          </div>
+          <div class="hero-orbit-metrics">
+            <div class="metric-card">
+              <div class="metric-label">Production Cost</div>
+              <div class="metric-value">~1/10th</div>
+              <p>Compared to traditional animation/film.</p>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Turnaround</div>
+              <div class="metric-value">Rapid</div>
+              <p>Days, not months of rendering time.</p>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Creativity</div>
+              <div class="metric-value">Limitless</div>
+              <p>If you can dream it, we can generate it.</p>
+            </div>
+          </div>
+          <div class="hero-orbit-footer">
+            <span class="pill">No Actors • No Locations • Just Vision</span>
+          </div>
+        </aside>
+      </section>
+
+      <!-- PROBLEM / SOLUTION -->
+      <section id="section-problem">
+        <div class="section-label">A New Medium</div>
+        <h2 class="section-title">Expanding the canvas of what's possible.</h2>
+        <p class="section-sub">
+          Traditional filmmaking is powerful, but sometimes your vision goes beyond what a camera can capture. 
+          V2G offers a distinct, futuristic alternative for artists who want to explore the surreal.
+        </p>
+
+        <div class="grid-2">
+          <article class="panel">
+            <h3>Traditional Production</h3>
+            <p style="margin-bottom:0.8rem; font-size:0.85rem; color:var(--text-soft);">
+                The classic approach. Perfect for capturing raw human performance and reality.
+            </p>
+            <ul class="list">
+              <li>Captures the physical world and real emotions.</li>
+              <li>Relies on locations, lighting, and camera optics.</li>
+              <li>Grounded in reality and physics.</li>
+              <li>Great for literal storytelling and performance.</li>
+            </ul>
+          </article>
+
+          <article class="panel">
+            <h3>The AI Alternative</h3>
+            <p style="margin-bottom:0.8rem; font-size:0.85rem; color:var(--text-soft);">
+                A new frontier. Perfect for visualizing dreams, abstract concepts, and impossible worlds.
+            </p>
+            <ul class="list" style="margin-top:0.6rem;">
+              <li><strong>Dream Logic:</strong> Visualizes the abstract and the surreal.</li>
+              <li><strong>Unbound Creativity:</strong> Defies physics—objects morph, melt, and evolve.</li>
+              <li><strong>Stylized Universes:</strong> Consistent unique aesthetics (Cyberpunk, Anime, Oil Paint).</li>
+              <li><strong>Expansive:</strong> Generates scale and environments impossible to build on set.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- PACKAGES -->
+      <section id="section-offer">
+        <div class="section-label">Animation Services</div>
+        <h2 class="section-title">Visual storytelling for your music.</h2>
+        <p class="section-sub">
+          These aren't traditional performance videos. We create narrative journeys to amplify your 
+          message. If you don't have a concept yet, <strong>I will brainstorm with you</strong> to find the perfect vibe.
+        </p>
+
+        <div class="pricing-grid">
+          <!-- 60 Second -->
+          <article class="price-card selected" data-plan="60s">
+            <div class="price-header">
+              <div>
+                <div class="price-chip">Social Loop</div>
+                <div class="price-name">60-Sec Animation</div>
+              </div>
+              <div class="price-amount">$350</div>
+            </div>
+            <p class="price-meta">
+              Perfect for TikTok, Reels, and YouTube Shorts. A high-energy visualizer for your song's
+              hook or a quick storytelling piece.
+            </p>
+            <ul class="price-list">
+              <li>60 seconds of AI animation.</li>
+              <li>Synced to your audio clip.</li>
+              <li><strong>Concept brainstorming included.</strong></li>
+              <li><strong>Lyric overlay included.</strong></li>
+            </ul>
+            <button class="btn btn-primary" data-scroll="#section-booking" style="margin-top:auto;">
+              Book 60s Visual – $350
+            </button>
+          </article>
+
+          <!-- 90 Second -->
+          <article class="price-card" data-plan="90s">
+            <div class="price-header">
+              <div>
+                <div class="price-chip">Extended Cut</div>
+                <div class="price-name">90-Sec Animation</div>
+              </div>
+              <div class="price-amount">$500</div>
+            </div>
+            <p class="price-meta">
+              Extended visualizer for longer social clips, Spotify Canvas loops, or website headers.
+              Allows for more scene transitions.
+            </p>
+            <ul class="price-list">
+              <li>90 seconds of cohesive AI visuals.</li>
+              <li>Up to 2 environment changes.</li>
+              <li><strong>Concept brainstorming included.</strong></li>
+              <li><strong>Lyric overlay included.</strong></li>
+            </ul>
+            <button class="btn btn-ghost" data-scroll="#section-booking" style="margin-top:auto;">
+              Book 90s Visual – $500
+            </button>
+          </article>
+
+          <!-- Full Music Video -->
+          <article class="price-card" data-plan="full">
+            <div class="price-header">
+              <div>
+                <div class="price-chip" style="border-color:var(--accent);color:var(--accent);">
+                  ★ The Masterpiece
+                </div>
+                <div class="price-name">Full AI Music Video</div>
+              </div>
+              <div class="price-amount">$800</div>
+            </div>
+            <p class="price-meta">
+              A complete narrative journey for your track. Designed for artists who want to tell
+              a story, not just film a performance.
+            </p>
+            <ul class="price-list">
+              <li>Full track length (up to 4 mins).</li>
+              <li>Complex narrative arc & multiple scenes.</li>
+              <li><strong>Concept brainstorming included.</strong></li>
+              <li><strong>Lyric overlay included.</strong></li>
+            </ul>
+            <button class="btn btn-ghost" data-scroll="#section-booking" style="margin-top:auto;">
+              Book Full Video – $800
+            </button>
+          </article>
+        </div>
+        
+        <!-- ROI CALCULATOR -->
+        <div class="roi-panel">
+          <div class="roi-header">
+            <h3>See what one month of content can unlock.</h3>
+            <p style="font-size:0.78rem;color:var(--text-soft);">
+              Slide to choose how many videos you release this month.
+            </p>
+          </div>
+          <div class="range-row">
+            <label for="roiRange">Videos this month</label>
+            <input id="roiRange" type="range" min="1" max="12" value="4" />
+            <span id="roiRangeValue" style="font-size:0.8rem;color:var(--text-main);font-weight:600;">4</span>
+          </div>
+          <div class="roi-metrics">
+            <div>
+              <div class="roi-metric-label">Estimated Views</div>
+              <div class="roi-metric-value" id="roiViews">24,000</div>
+              <p style="font-size:0.74rem;color:var(--text-soft);">Assuming ~6,000 targeted views per video.</p>
+            </div>
+            <div>
+              <div class="roi-metric-label">Warm Leads</div>
+              <div class="roi-metric-value" id="roiLeads">720</div>
+              <p style="font-size:0.74rem;color:var(--text-soft);">Clicks, DMs & replies starting conversations.</p>
+            </div>
+            <div>
+              <div class="roi-metric-label">Potential Clients</div>
+              <div class="roi-metric-value" id="roiSales">70+</div>
+              <p style="font-size:0.74rem;color:var(--text-soft);">If only a fraction of leads convert.</p>
+            </div>
+          </div>
+          
+          <!-- DISCLAIMER ADDED HERE -->
+          <p style="margin-top: 1.2rem; font-size: 0.68rem; color: rgba(148, 163, 255, 0.6); font-style: italic; line-height: 1.4; border-top: 1px solid rgba(148, 163, 255, 0.15); padding-top: 0.8rem;">
+            *Disclaimer: These estimated views are subject to promotion by the company and are not guaranteed numbers. They represent the potential of putting out consistent content and the possibility of organic growth.
+          </p>
+        </div>
+      </section>
+
+      <!-- SOCIAL PROOF / USE CASES -->
+      <section id="section-proof">
+        <div class="section-label">Who Uses AI Visuals?</div>
+        <h2 class="section-title">The new standard for modern storytelling.</h2>
+        
+        <!-- NEW SAMPLE PLAYLIST BLOCK -->
+        <div style="margin: 1.5rem 0 2rem; padding: 1.2rem; border: 1px solid rgba(234, 179, 8, 0.35); border-radius: var(--radius-lg); background: radial-gradient(circle at 50% 0, rgba(234, 179, 8, 0.15), transparent 70%); text-align: center;">
+            <p style="margin-bottom: 0.8rem; font-size: 0.95rem; color: var(--text-main); font-weight:600;">
+                Want to see the quality for yourself?
+            </p>
+            <a href="https://youtube.com/playlist?list=PLP1OLphENW7NGGkQZj1G3RK_hC-7mO-aO&si=DhOSt4pXSrcHGmuq" target="_blank" class="btn btn-primary" style="text-decoration: none; padding: 0.6rem 1.2rem; font-size: 0.85rem;">
+                <span>▶</span> Watch Official Sample Playlist
+            </a>
+            <p style="font-size: 0.75rem; color: var(--text-soft); margin-top: 0.6rem;">
+                See full-length examples of our AI animation work on YouTube.
+            </p>
+        </div>
+
+        <div class="social-grid">
+          <!-- REPLACED MUSICIANS WITH MUSIC VIDEO EXAMPLE LINK -->
+          <a href="https://www.youtube.com/watch?v=nERdy7iX9X0" target="_blank" class="social-card" style="text-decoration:none; display:block; border-color:var(--accent);">
+            <div class="social-tag" style="background:var(--accent-soft); color:var(--accent); border-color:var(--accent);">Musicians & Producers</div>
+            <div class="social-title">Music Videos & Visualizers ↗</div>
+            <p class="social-stat">Give your Soundcloud or Spotify drops a visual identity. Click to watch example.</p>
+          </a>
+
+          <!-- REPLACED LO-FI WITH ALBUM PROMO EXAMPLE LINK -->
+          <a href="https://www.youtube.com/watch?v=EoK4sAQIc8A" target="_blank" class="social-card" style="text-decoration:none; display:block; border-color:var(--accent);">
+            <div class="social-tag" style="background:var(--accent-soft); color:var(--accent); border-color:var(--accent);">Lo-Fi & Album Promo</div>
+            <div class="social-title">Instrumental Visual Display ↗</div>
+            <p class="social-stat">Full album project visualization. Click to watch example.</p>
+          </a>
+
+          <!-- REPLACED BOOK TRAILERS WITH NONPROFIT EXAMPLE LINK -->
+          <a href="https://www.youtube.com/watch?v=XFRntvHI6oU" target="_blank" class="social-card" style="text-decoration:none; display:block; border-color:var(--accent);">
+            <div class="social-tag" style="background:var(--accent-soft); color:var(--accent); border-color:var(--accent);">Nonprofit & Impact</div>
+            <div class="social-title">Storytelling & Call to Action ↗</div>
+            <p class="social-stat">Detailed growth stories that inspire. Click to watch example.</p>
+          </a>
+
+          <!-- REPLACED EVENT PROMOTERS WITH COMMERCIALS EXAMPLE LINK -->
+          <a href="https://www.youtube.com/watch?v=o2X56efkTko" target="_blank" class="social-card" style="text-decoration:none; display:block; border-color:var(--accent);">
+            <div class="social-tag" style="background:var(--accent-soft); color:var(--accent); border-color:var(--accent);">Commercials & Business</div>
+            <div class="social-title">Tailored Narratives ↗</div>
+            <p class="social-stat">Narrated and tailored to a business, cause, or focus of your choice. Click to watch.</p>
+          </a>
+
+          <!-- REPLACED PODCASTERS WITH SHOW PROMO EXAMPLE LINK -->
+          <a href="https://youtube.com/shorts/3u0O1u1jhLE?si=7svAnJez7EaUmKQo" target="_blank" class="social-card" style="text-decoration:none; display:block; border-color:var(--accent);">
+            <div class="social-tag" style="background:var(--accent-soft); color:var(--accent); border-color:var(--accent);">Podcasters & Promoters</div>
+            <div class="social-title">Real-Time Event Promo ↗</div>
+            <p class="social-stat">A new way to promote shows and events in real time. Click to watch example.</p>
+          </a>
+
+          <!-- REPLACED BRANDS WITH ABSTRACT ADS & TRAILERS EXAMPLE LINK -->
+          <a href="https://www.youtube.com/watch?v=6bc_XRPQXq0" target="_blank" class="social-card" style="text-decoration:none; display:block; border-color:var(--accent);">
+            <div class="social-tag" style="background:var(--accent-soft); color:var(--accent); border-color:var(--accent);">Abstract Ads & Trailers</div>
+            <div class="social-title">Cinematic Teasers ↗</div>
+            <p class="social-stat">Stand out in the feed with visuals that look like nothing else. Click to watch example.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- BOOKING SECTION -->
+      <section id="section-booking" class="booking-section">
+        <div class="section-label">Start</div>
+        <h2 class="section-title">Let's build your visual universe.</h2>
+        <p class="section-sub">
+          Tell me about your track, story, or concept. I'll help you choose the right style and 
+          package to bring it to life.
+        </p>
+
+        <div class="booking-grid">
+          <div>
+            <h3>How it works</h3>
+            <ul class="booking-steps">
+              <li><strong>Concept:</strong> You share your audio and a mood/vibe (e.g., "Cyberpunk Tokyo" or "Oil Painting Dream").</li>
+              <li><strong>Generation:</strong> I curate and generate custom AI assets tailored to that vibe.</li>
+              <li><strong>Assembly:</strong> I edit, sync, and polish the footage into a cohesive video.</li>
+            </ul>
+            <p class="note" style="margin-top:0.7rem;">
+              <strong>Note:</strong> AI generation is an experimental art form. We lean into the dream-like
+              quality of the tech to create something truly unique.
+            </p>
+            
+            <!-- Updated Barter Note with Teachable Moment -->
+            <div class="barter-box" style="margin-top:1.5rem; padding:1.2rem; border-radius:1rem; background:rgba(168, 85, 255, 0.1); border:1px solid rgba(168, 85, 255, 0.3);">
+              <h4 style="font-size:0.95rem; color:var(--accent); margin-bottom:0.4rem; display:flex; align-items:center; gap:0.5rem;">
+                Open to Barter? 🤝
+              </h4>
+              <p style="font-size:0.8rem; color:var(--text-soft); margin-bottom:0.8rem;">
+                We are open to exchanging services if the value matches. Select your desired package in the form, then check the <strong>"Propose a Trade"</strong> box to explain your offer.
+              </p>
+              
+              <!-- Teachable Moment Toggle -->
+              <details style="background:rgba(0,0,0,0.3); border-radius:0.75rem; padding:0.6rem 0.8rem; border:1px dashed rgba(148, 163, 255, 0.3);">
+                <summary style="font-size:0.75rem; color:var(--text-main); cursor:pointer; font-weight:600; list-style:none; display:flex; align-items:center; gap:0.4rem;">
+                  <span style="color:var(--accent);">✦</span> Read the Origin Story / Principle
+                </summary>
+                <div style="margin-top:0.8rem; font-size:0.75rem; color:var(--text-soft); line-height:1.6;">
+                  <div style="display:flex; justify-content:center; gap:1.5rem; margin-bottom:0.8rem;">
+                    <!-- Kemetic Ankh SVG -->
+                    <div style="text-align:center;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2C9.24 2 7 4.24 7 7c0 2.21 1.34 4.09 3.24 4.76L10 22h4l-0.24-10.24C15.66 11.09 17 9.21 17 7c0-2.76-2.24-5-5-5z"></path>
+                            <line x1="6" y1="12" x2="18" y2="12"></line>
+                        </svg>
+                        <div style="font-size:0.6rem; color:var(--text-soft); margin-top:2px;">Ankh</div>
+                    </div>
+                    
+                    <!-- Adinkra 'Boa Me Na Me Mmoa Wo' (Cooperation) Representation -->
+                    <div style="text-align:center;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                            <path d="M6.5 10v4"></path>
+                            <path d="M17.5 10v4"></path>
+                            <path d="M10 6.5h4"></path>
+                            <path d="M10 17.5h4"></path>
+                        </svg>
+                        <div style="font-size:0.6rem; color:var(--text-soft); margin-top:2px;">Adinkra</div>
+                    </div>
+                  </div>
+                  
+                  <p style="margin-bottom:0.5rem;">
+                    <strong>The African Market Principle:</strong> In many indigenous African economies, value was not rigid or purely transactional—it was relational. The market was a place of community connection, not just profit.
+                  </p>
+                  <p>
+                    Bartering (Trade) honors this ancient wisdom. It acknowledges that everyone holds wealth in different forms—skills, goods, or resources. By exchanging value directly ("a basket of yams for a piece of cloth"), we remove the middleman of currency and build a direct bond of <strong>"Boa Me Na Me Mmoa Wo"</strong> (Help me and let me help you).
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- Booking Form -->
+          <form class="booking-form" id="bookingForm" action="https://formspree.io/f/mqarlzgo" method="POST">
+            <div class="booking-form-row">
+              <label class="booking-label" for="name">Name</label>
+              <input class="booking-input" id="name" name="name" type="text" placeholder="Your name" />
+            </div>
+            <div class="booking-form-row">
+              <label class="booking-label" for="email">Email</label>
+              <input class="booking-input" id="email" name="email" type="email" placeholder="you@example.com" />
+            </div>
+            <div class="booking-form-row">
+              <label class="booking-label" for="role">Project Type?</label>
+              <select class="booking-select" id="role" name="role">
+                <option value="">Select one</option>
+                <option>Music Videos & Visualizers</option>
+                <option>Instrumental Visual Display</option>
+                <option>Storytelling & Call to Action</option>
+                <option>Tailored Narratives</option>
+                <option>Real-Time Event Promo</option>
+                <option>Cinematic Teasers</option>
+                <option>Other / Custom Concept</option>
+              </select>
+            </div>
+            <div class="booking-form-row">
+              <label class="booking-label" for="package">Package you’re interested in</label>
+              <select class="booking-select" id="package" name="package">
+                <option value="">Choose a package</option>
+                <option>60-Sec Animation – $350</option>
+                <option>90-Sec Animation – $500</option>
+                <option>Full AI Music Video – $800</option>
+                <!-- ADDED BARTER BACK HERE FOR VISIBILITY -->
+                <option>Barter / Trade Proposal</option>
+                <option>Custom / Not Sure</option>
+              </select>
+            </div>
+
+            <!-- Barter Checkbox Toggle -->
+            <div class="booking-form-row" style="margin: 0.2rem 0 0.8rem;">
+              <label style="font-size:0.85rem; color:var(--accent); display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                <input type="checkbox" id="barterToggle" name="is_barter" value="yes">
+                I would like to propose a trade/barter for this package.
+              </label>
+            </div>
+            
+            <!-- Hidden Barter Field -->
+            <div class="booking-form-row" id="barterRow" style="display:none; animation: fadeIn 0.3s ease-out; border: 1px dashed var(--accent); padding: 1rem; border-radius: 0.75rem; background: rgba(229, 193, 0, 0.05);">
+              <label class="booking-label" for="barter_offer" style="color:var(--accent); font-weight:600;">Trade Proposal & Value Explanation</label>
+              
+              <!-- NEW: African Market Concept Examples Dropdown -->
+              <div style="margin-bottom: 0.8rem;">
+                <label class="booking-label" style="font-size:0.72rem; color:var(--text-soft); margin-bottom:0.3rem;">
+                  💡 <strong>The African Market Concept:</strong> Value is fluid. Click below to see how you can stack items:
+                </label>
+                <select class="booking-select" id="barter_examples" style="font-size:0.8rem; background: rgba(0,0,0,0.3);">
+                  <option value="">▼ Click here for Sample Trade Ideas</option>
+                  <option value="Offer: A $100 Painting + $50 New Pair of Sneakers + 1 Playstation 4 + A Bike + A Box of Brand New Forks. (Total Est. Value: ~$350)">
+                    Example: Painting + Sneakers + PS4 + Bike + Forks (~$350)
+                  </option>
+                  <option value="Offer: Professional Graphic Design Services (Logo + Brand Kit). My standard rate is $500.">
+                    Example: Service Trade (Graphic Design ~ $500)
+                  </option>
+                  <option value="Offer: Vintage Canon AE-1 Camera + 50mm Lens. Market value approx $250.">
+                    Example: Single Item Trade (Camera ~ $250)
+                  </option>
+                </select>
+              </div>
+
+              <p style="font-size:0.7rem; color:var(--text-soft); margin-bottom:0.4rem;">
+                Please explain the item or service you are offering and explicitly state how its value equals the cost of the package selected above.
+              </p>
+              <textarea class="booking-textarea" id="barter_offer" name="barter_offer" 
+                     placeholder="Describe your trade offer here..."></textarea>
+            </div>
+
+            <div class="booking-form-row">
+              <label class="booking-label" for="message">Describe your vision (Vibe, Style, Colors)</label>
+              <textarea class="booking-textarea" id="message" name="message" placeholder="e.g. A lonely astronaut walking through a neon jungle, purple and gold colors, slow motion..."></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+              Send Concept Details • I’ll Reply with Booking Links
+            </button>
+            
+            <!-- Security Disclaimer -->
+            <div style="margin-top:1rem; padding-top:0.8rem; border-top:1px solid rgba(148,163,255,0.2);">
+               <p class="note" style="color:var(--danger); font-weight:600; margin-bottom:0.2rem;">⚠️ SECURITY NOTICE</p>
+               <p class="note">
+                 Please <strong>DO NOT</strong> submit sensitive personal information (Social Security numbers, passwords, private home addresses, financial details) through this form. Only provide public-facing professional contact info. Security is a risk on all internet platforms—please be specific but safe.
+               </p>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="ifa-block">
+          <h4>ALSO REMEMBER — Ifá Principle / No Way To Lose</h4>
+          <p style="font-size:0.78rem;">
+            Everything and everyone is a teacher — especially the mistakes. There is no finish line;
+            the instruction never stops. Each misstep reveals the next odu to study, the next rhythm to
+            refine. Our job is to listen, document, adjust, and give thanks. That is the meaning of
+            <strong>No Way to Lose.</strong>
+          </p>
+        </div>
+        <div class="connection-block">
+          <h4>CONNECTION — How This Page Fits the V2G / GVI / Invenity Ecosystem</h4>
+          <p style="font-size:0.78rem;">
+            This isn’t just a sales page. It’s a portal. Every project here fuels stories, campaigns,
+            and community work that stretch from local neighborhoods to global villages. When someone
+            books a video, they’re also investing in a wider architecture of art, education, and
+            uplift. Content becomes currency for change.
+            <br><br>
+            <a href="https://www.nahucegvi.org" target="_blank" style="color:var(--accent); text-decoration:underline; font-weight:600;">
+              Visit the Global Village Ecosystem at NAHUCEGVI.org ↗
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <!-- NEW SOCIALS & COSMIC LINK SECTION -->
+      <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(148, 163, 255, 0.15); text-align: center;">
+        
+        <p style="font-size: 0.8rem; color: var(--text-soft); margin-bottom: 1rem; letter-spacing: 0.05em; text-transform: uppercase;">
+          Connect with the Studio
+        </p>
+        
+        <!-- Social Links -->
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-bottom: 2rem;">
+            <a href="https://www.facebook.com/Venomous2000/" target="_blank" style="color: var(--text-main); text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; transition: opacity 0.2s;">
+                <span style="color: #4267B2;">●</span> Facebook
+            </a>
+            <a href="https://www.instagram.com/venomous2000/" target="_blank" style="color: var(--text-main); text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; transition: opacity 0.2s;">
+                <span style="color: #E1306C;">●</span> Instagram
+            </a>
+            <a href="https://www.youtube.com/@V2Gmultimedia" target="_blank" style="color: var(--text-main); text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; transition: opacity 0.2s;">
+                <span style="color: #FF0000;">●</span> YouTube
+            </a>
+        </div>
+
+        <!-- Invenity Cosmic Link -->
+        <a href="https://www.theinvenitycosmic.com" target="_blank" class="nav-cta" style="display: inline-block; text-decoration: none; font-size: 0.9rem; padding: 0.8rem 1.5rem; border-color: var(--purple); background: radial-gradient(circle at 10% 0, rgba(168, 85, 255, 0.25), transparent 55%); color: var(--text-main);">
+           🌌 Visit THE INVENITY COSMIC
+        </a>
+
+      </div>
+
+      <p style="margin-top:2rem; text-align: center; color: var(--text-soft); font-size: 0.74rem;">
+        © <span id="year"></span> V2G AI Visuals • Powered by story, rhythm & the Purple Side of Space.
+      </p>
+    </footer>
+    <style>
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-5px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    </style>
+  </div>
+
+  <script>
+    // Smooth scroll for nav + buttons
+    document.querySelectorAll("[data-scroll]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const target = document.querySelector(el.getAttribute("data-scroll"));
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    // Pricing card selection visual logic for 3 cards
+    document.querySelectorAll(".price-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".price-card").forEach((c) => c.classList.remove("selected"));
+        card.classList.add("selected");
+        const plan = card.dataset.plan;
+        const packageSelect = document.getElementById("package");
+        const barterRow = document.getElementById("barterRow");
+        const barterToggle = document.getElementById("barterToggle");
+
+        if (!packageSelect) return;
+        
+        if (plan === "60s") {
+          packageSelect.value = "60-Sec Animation – $350";
+        } else if (plan === "90s") {
+          packageSelect.value = "90-Sec Animation – $500";
+        } else if (plan === "full") {
+          packageSelect.value = "Full AI Music Video – $800";
+        }
+
+        // If they click a price card, we assume they might pay cash, so uncheck barter unless they check it manually
+        if (barterToggle) barterToggle.checked = false;
+        if (barterRow) barterRow.style.display = "none";
+      });
+    });
+
+    // Unified Barter Logic
+    const packageSelect = document.getElementById("package");
+    const barterToggle = document.getElementById("barterToggle");
+    const barterRow = document.getElementById("barterRow");
+    
+    function checkBarterState() {
+      if (!barterRow) return;
+      
+      const isBarterSelect = packageSelect && packageSelect.value === "Barter / Trade Proposal";
+      const isBarterChecked = barterToggle && barterToggle.checked;
+
+      if (isBarterSelect || isBarterChecked) {
+        barterRow.style.display = "block";
+        // If triggered via dropdown, auto-check the box for consistency
+        if (isBarterSelect && barterToggle) barterToggle.checked = true;
+      } else {
+        barterRow.style.display = "none";
+      }
+    }
+
+    if (packageSelect) {
+      packageSelect.addEventListener("change", checkBarterState);
+    }
+    
+    if (barterToggle) {
+      barterToggle.addEventListener("change", checkBarterState);
+    }
+
+    // Auto-fill barter text area when an example is selected
+    const barterExamples = document.getElementById("barter_examples");
+    const barterOffer = document.getElementById("barter_offer");
+
+    if (barterExamples && barterOffer) {
+      barterExamples.addEventListener("change", (e) => {
+        if (e.target.value) {
+          barterOffer.value = e.target.value;
+          // Flash the background slightly to indicate change
+          barterOffer.style.backgroundColor = "rgba(229, 193, 0, 0.1)";
+          setTimeout(() => {
+            barterOffer.style.backgroundColor = "rgba(15, 23, 42, 0.95)";
+          }, 300);
+        }
+      });
+    }
+
+    // Current year
+    // Check if the element exists to avoid null reference error
+    const yearElement = document.getElementById("year");
+    if(yearElement) {
+       const currentYear = new Date().getFullYear();
+       yearElement.textContent = `${currentYear}-2026`;
+    }
+    
+    // ROI calculator
+    const range = document.getElementById("roiRange");
+    const rangeDisplay = document.getElementById("roiRangeValue");
+    const roiViews = document.getElementById("roiViews");
+    const roiLeads = document.getElementById("roiLeads");
+    const roiSales = document.getElementById("roiSales");
+
+    function formatNumber(num) {
+      return num.toLocaleString("en-US");
+    }
+
+    function updateRoi() {
+      const videos = Number(range.value);
+      rangeDisplay.textContent = videos;
+      const estimatedViews = videos * 6000; // simple model
+      const estimatedLeads = Math.round(estimatedViews * 0.03); // 3% of views
+      const estimatedSales = Math.round(estimatedLeads * 0.1); // 10% of leads
+      roiViews.textContent = formatNumber(estimatedViews);
+      roiLeads.textContent = formatNumber(estimatedLeads);
+      roiSales.textContent = estimatedSales + "+";
+    }
+
+    if (range) {
+      range.addEventListener("input", updateRoi);
+      updateRoi();
+    }
+
+
+    // --- FORMSPREE AJAX HANDLER ---
+    // This prevents the page from redirecting and shows a success message right on the button
+    const form = document.getElementById("bookingForm");
+    
+    async function handleSubmit(event) {
+      event.preventDefault();
+      const btn = form.querySelector('button[type="submit"]');
+      const originalText = btn.innerText;
+
+      // 1. Visual feedback while sending
+      btn.innerText = "Sending...";
+      btn.disabled = true;
+      btn.style.opacity = "0.7";
+
+      const data = new FormData(event.target);
+      
+      try {
+        const response = await fetch(event.target.action, {
+          method: form.method,
+          body: data,
+          headers: {
+              'Accept': 'application/json'
+          }
+        });
+        
+        if (response.ok) {
+          // 2. Success State
+          btn.innerText = "Message Sent! I'll be in touch.";
+          btn.style.background = "#22c55e"; // Green color
+          btn.style.color = "#ffffff";
+          btn.style.opacity = "1";
+          btn.style.borderColor = "#22c55e";
+          form.reset();
+        } else {
+          // 3. Error State
+          const jsonData = await response.json();
+          let errorMessage = "Oops! There was a problem submitting your form";
+          if (jsonData.errors) {
+            errorMessage = jsonData.errors.map(error => error.message).join(", ");
+          }
+          alert(errorMessage);
+          
+          // Reset button
+          btn.innerText = originalText;
+          btn.disabled = false;
+          btn.style.opacity = "1";
+        }
+      } catch (error) {
+        // Network Error
+        console.error(error);
+        alert("Oops! Network error. Please check your connection.");
+        btn.innerText = originalText;
+        btn.disabled = false;
+        btn.style.opacity = "1";
+      }
+    }
+    
+    if(form) {
+        form.addEventListener("submit", handleSubmit);
+    }
+  </script>
+</body>
+</html>
